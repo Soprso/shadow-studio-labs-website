@@ -168,7 +168,7 @@ export function ProductShowcase({ app, reverse = false }: ProductShowcaseProps) 
           <p className="mt-4 text-[0.95rem] leading-relaxed text-muted">{app.description}</p>
 
           <ul className="mt-7 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-            {app.features.map((feature) => (
+            {app.features?.map((feature) => (
               <li key={feature} className="flex items-start gap-2.5 text-sm text-muted">
                 <Check className="mt-0.5 size-4 shrink-0 text-accent" />
                 <span className="leading-relaxed">{feature}</span>

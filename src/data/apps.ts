@@ -39,8 +39,16 @@ export interface AppInfo {
   releaseStage: ReleaseStage
   /** Route to this app's privacy policy, e.g. "/privacy/fan" */
   privacyPath: string
-  /** Main features, shown on the app's own page */
-  features: string[]
+  /** Main features, shown on the app's own page. Mutually exclusive with `featureGroups`. */
+  features?: string[]
+  /**
+   * Optional grouped feature list for apps with several distinct areas.
+   * When present, the app page renders these groups instead of the flat list.
+   */
+  featureGroups?: { title: string; items: string[] }[]
+  /** Optional page-specific SEO overrides. */
+  seoTitle?: string
+  seoDescription?: string
   /** Optional Google Play listing (published apps only). */
   playStoreUrl?: string
   /** Existing artwork from the studio asset library. */
@@ -49,6 +57,11 @@ export interface AppInfo {
   screenshot?: string
   /** Additional screenshots shown in the app's gallery. */
   screenshots?: string[]
+  /**
+   * Aspect ratio used by the screenshot gallery. Most app captures are phone
+   * screenshots (9:20); marketing posters may use a 2:3 portrait ratio.
+   */
+  screenshotAspect?: 'phone' | 'portrait'
   /** Accent used for ambient lighting in product presentations. */
   accent?: string
 }
@@ -144,9 +157,10 @@ export const apps: AppInfo[] = [
     description:
       '2027 New Year Countdown is a lightweight Android app that counts down to the next New Year with a live days, hours, minutes and seconds timer, a snowfall animation and festive background music. It includes 50 bundled New Year postcards — five free, with the rest unlocked by choosing to watch a rewarded advertisement. Personalize a postcard with a short message, one of five fonts and a preset or custom text color, preview the result live and save it to your device. The countdown, music and postcards work offline, with no account and no uploads.',
     platform: 'Android',
-    status: 'Coming Soon',
-    releaseStage: 'upcoming',
+    status: 'Available',
+    releaseStage: 'published',
     privacyPath: '/privacy/new-year-countdown',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.shadowstudiolabs.newyear2027',
     icon: media.newYear.icon,
     banner: media.newYear.banner,
     screenshots: [...media.newYear.screenshots],
@@ -160,6 +174,53 @@ export const apps: AppInfo[] = [
       'Live preview and save to Pictures/NewYear2027',
       'Rewarded-ad unlocks with Google UMP consent',
       'Works offline with no account, tracking or uploads',
+    ],
+  },
+  {
+    name: "Valentine's Countdown",
+    slug: 'valentine-countdown',
+    tagline: 'A romantic countdown with collectible cards, wallpapers and four themes.',
+    shortDescription:
+      "Celebrate Valentine's Day with a live countdown, collectible character cards, themed wallpapers, background music and four customizable themes.",
+    description:
+      "Valentine's Countdown is a seasonal Android app featuring a live Valentine's countdown, four selectable visual themes, background music, a downloadable wallpaper gallery, and a collectible-card collection spanning five rarities. Cards are earned daily as Standard rewards and can also be unlocked by watching rewarded advertisements for Rare, Epic, Legendary and Mythic cards. Wallpapers are saved to your device gallery. The app works offline after launch and stores preferences locally, with no account or cloud sync required.",
+    platform: 'Android',
+    status: 'Available',
+    releaseStage: 'upcoming',
+    privacyPath: '/privacy/valentine-countdown',
+    icon: media.valentine.icon,
+    banner: media.valentine.banner,
+    screenshots: [...media.valentine.screenshots],
+    screenshotAspect: 'portrait',
+    accent: '#e84393',
+    seoTitle: "Valentine's Countdown – Romantic Countdown, Wallpapers & Cards | Shadow Studio Labs",
+    seoDescription:
+      "Celebrate Valentine's Day with a romantic countdown, beautiful themes, background music, collectible cards and Valentine's wallpapers.",
+    featureGroups: [
+      {
+        title: 'Countdown & personalization',
+        items: [
+          'Live Valentine\'s countdown',
+          'Four thematic visual styles',
+          'Background music with an on/off toggle',
+        ],
+      },
+      {
+        title: 'Collectible cards',
+        items: [
+          'Daily Standard card rewards',
+          'Reward-ad unlocks for Rare, Epic, Legendary and Mythic cards',
+          'Card progress tracked per ad-watched milestone',
+        ],
+      },
+      {
+        title: 'Wallpapers',
+        items: [
+          'Romantic Valentine\'s wallpaper gallery',
+          'Download and save to Pictures/Valentine\'s Wallpapers',
+          'Ten wallpapers included at launch',
+        ],
+      },
     ],
   },
   {

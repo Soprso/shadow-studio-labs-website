@@ -8,7 +8,8 @@ import { getApp } from '../data/apps'
 import { site } from '../data/site'
 
 function AppArtwork({ app }: { app: NonNullable<ReturnType<typeof getApp>> }) {
-  if (app.screenshot && app.banner) {
+  const screenshot = app.screenshot ?? app.screenshots?.[0]
+  if (screenshot && app.banner) {
     return (
       <div className="relative flex min-h-[360px] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a0f] px-6 py-10">
         <img
@@ -30,9 +31,9 @@ function AppArtwork({ app }: { app: NonNullable<ReturnType<typeof getApp>> }) {
           <div className="rounded-[2.5rem] border border-white/15 bg-[#07070b] p-2 shadow-[0_40px_100px_-30px_rgba(0,0,0,1)]">
             <div className="overflow-hidden rounded-[2rem] border border-white/5">
               <img
-                src={app.screenshot}
+                src={screenshot}
                 alt={`${app.name} app preview`}
-                className="aspect-[9/19] w-full object-cover"
+                className={`w-full object-cover ${app.screenshotAspect === 'portrait' ? 'aspect-[2/3]' : 'aspect-[9/19]'}`}
                 loading="lazy"
                 decoding="async"
               />
@@ -128,8 +129,8 @@ export function AppDetail() {
   return (
     <>
       <Seo
-        title={`${app.name} — ${site.name}`}
-        description={app.shortDescription}
+        title={app.seoTitle ? `${app.seoTitle} — ${site.name}` : `${app.name} — ${site.name}`}
+        description={app.seoDescription ?? app.shortDescription}
         canonicalPath={`/apps/${app.slug}`}
         jsonLd={jsonLd}
       />
@@ -238,7 +239,11 @@ export function AppDetail() {
               A closer look at {app.name}
             </h2>
             <div className="mt-8">
-              <ScreenshotGallery appName={app.name} screenshots={app.screenshots} />
+              <ScreenshotGallery
+                appName={app.name}
+                screenshots={app.screenshots}
+                aspect={app.screenshotAspect}
+              />
             </div>
           </Container>
         </section>
@@ -269,17 +274,35 @@ export function AppDetail() {
             )}
           </div>
 
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-            {app.features.map((feature) => (
-              <li
-                key={feature}
-                className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-surface p-4 text-sm leading-relaxed text-muted"
-              >
-                <Check className="mt-0.5 size-4 shrink-0 text-accent" />
-                {feature}
-              </li>
-            ))}
-          </ul>
+          {app.featureGroups ? (
+            <div className="mt-8 grid gap-8 sm:grid-cols-2">
+              {app.featureGroups.map((group) => (
+                <div key={group.title} className="rounded-xl border border-white/[0.07] bg-surface p-5">
+                  <p className="mb-4 text-sm font-semibold text-ink">{group.title}</p>
+                  <ul className="space-y-2">
+                    {group.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-muted">
+                        <Check className="mt-0.5 size-3.5 shrink-0 text-accent" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {app.features?.map((feature) => (
+                <li
+                  key={feature}
+                  className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-surface p-4 text-sm leading-relaxed text-muted"
+                >
+                  <Check className="mt-0.5 size-4 shrink-0 text-accent" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          )}
 
           <div className="mt-10 flex items-center justify-between gap-4 border-t border-white/[0.06] pt-6">
             <Link

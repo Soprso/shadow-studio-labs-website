@@ -33,6 +33,14 @@ import newYearScreenshot1 from '../assets/optimized/new-year-screenshot-1.webp'
 import newYearScreenshot2 from '../assets/optimized/new-year-screenshot-2.webp'
 import newYearScreenshot3 from '../assets/optimized/new-year-screenshot-3.webp'
 
+import valentineBanner from '../assets/optimized/valentine-banner.webp'
+import valentineIcon from '../assets/optimized/valentine-icon.webp'
+import valentineScreenshot1 from '../assets/optimized/valentine-screenshot-1.webp'
+import valentineScreenshot2 from '../assets/optimized/valentine-screenshot-2.webp'
+import valentineScreenshot3 from '../assets/optimized/valentine-screenshot-3.webp'
+import valentineScreenshot4 from '../assets/optimized/valentine-screenshot-4.webp'
+import valentineScreenshot5 from '../assets/optimized/valentine-screenshot-5.webp'
+
 export const media = {
   christmas: {
     icon: christmasIcon,
@@ -62,5 +70,16 @@ export const media = {
     banner: newYearBanner,
     screenshot: newYearScreenshot1,
     screenshots: [newYearScreenshot1, newYearScreenshot2, newYearScreenshot3],
+  },
+  valentine: {
+    icon: valentineIcon,
+    banner: valentineBanner,
+    screenshots: [
+      valentineScreenshot1,
+      valentineScreenshot2,
+      valentineScreenshot3,
+      valentineScreenshot4,
+      valentineScreenshot5,
+    ],
   },
 } as const

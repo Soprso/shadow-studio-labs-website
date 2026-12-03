@@ -15,6 +15,7 @@ import { ChristmasCountdownPrivacyPolicy } from './pages/policies/ChristmasCount
 import { NewYearCountdownPrivacyPolicy } from './pages/policies/NewYearCountdownPrivacyPolicy'
 import { OfflineAiPrivacyPolicy } from './pages/policies/OfflineAiPrivacyPolicy'
 import { AscendPrivacyPolicy } from './pages/policies/AscendPrivacyPolicy'
+import { ValentineCountdownPrivacyPolicy } from './pages/policies/ValentineCountdownPrivacyPolicy'
 import { TermsOfService } from './pages/policies/TermsOfService'
 import { Contact } from './pages/Contact'
 import { NotFound } from './pages/NotFound'
@@ -79,6 +80,7 @@ export default function App() {
             <Route path="/privacy/new-year-countdown" element={<NewYearCountdownPrivacyPolicy />} />
             <Route path="/privacy/offline-ai" element={<OfflineAiPrivacyPolicy />} />
             <Route path="/privacy/ascend" element={<AscendPrivacyPolicy />} />
+            <Route path="/privacy/valentine-countdown" element={<ValentineCountdownPrivacyPolicy />} />
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="/contact" element={<Contact />} />
             {/* Private developer tooling (authenticated server-side). Not linked publicly. */}
