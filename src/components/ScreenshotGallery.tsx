@@ -3,16 +3,18 @@ interface ScreenshotGalleryProps {
   appName: string
   /** Ordered screenshot sources. */
   screenshots: string[]
+  /** Aspect ratio used by the images. Defaults to phone-style (9:20). */
+  aspect?: 'phone' | 'portrait'
 }
 
 /**
  * Responsive screenshot gallery.
  *
  * Small screens get a swipeable, snapping strip so the artwork stays readable;
- * larger screens switch to a three-column grid. Every image keeps the 9:20
- * phone aspect ratio used by the studio's app screenshots.
+ * larger screens switch to a three-column grid. Every image uses either the
+ * default 9:20 phone aspect ratio or a 2:3 portrait ratio when requested.
  */
-export function ScreenshotGallery({ appName, screenshots }: ScreenshotGalleryProps) {
+export function ScreenshotGallery({ appName, screenshots, aspect }: ScreenshotGalleryProps) {
   if (screenshots.length === 0) return null
 
   return (
@@ -23,9 +25,9 @@ export function ScreenshotGallery({ appName, screenshots }: ScreenshotGalleryPro
             <img
               src={src}
               alt={`${appName} screenshot ${index + 1}`}
-              width={620}
-              height={1378}
-              className="aspect-[9/20] w-full rounded-xl object-cover"
+              width={aspect === 'portrait' ? 620 : 620}
+              height={aspect === 'portrait' ? 930 : 1378}
+              className={`w-full rounded-xl object-cover ${aspect === 'portrait' ? 'aspect-[2/3]' : 'aspect-[9/20]'}`}
               loading="lazy"
               decoding="async"
             />

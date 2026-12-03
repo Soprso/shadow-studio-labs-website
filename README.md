@@ -17,16 +17,27 @@ npm run preview   # preview the production build locally
 
 ## Routes
 
-| Route          | Page                              |
-| -------------- | --------------------------------- |
-| `/`            | Home                              |
-| `/apps`        | Apps listing                      |
-| `/apps/fan`    | FAN — Virtual Breeze              |
-| `/privacy`     | Privacy Policies hub              |
-| `/privacy/fan` | FAN — Virtual Breeze Privacy Policy |
-| `/privacy/new-year-countdown` | 2027 New Year Countdown Privacy Policy |
-| `/terms`       | Terms of Service                  |
-| `/contact`     | Contact                           |
+| Route                                        | Page                                              |
+| -------------------------------------------- | ------------------------------------------------- |
+| `/`                                          | Home                                              |
+| `/apps`                                      | Apps listing                                      |
+| `/apps/ascend`                               | ASCEND — My Life as a Game                        |
+| `/apps/christmas-countdown`                  | Christmas Countdown                               |
+| `/apps/fan`                                  | FAN — Virtual Breeze                              |
+| `/apps/halloween-countdown`                  | Halloween Countdown                               |
+| `/apps/new-year-countdown`                   | 2027 New Year Countdown                           |
+| `/apps/offline-ai`                           | Offline AI                                        |
+| `/apps/valentine-countdown`                  | Valentine's Countdown                             |
+| `/privacy`                                   | Privacy Policies hub                              |
+| `/privacy/ascend`                            | ASCEND Privacy Policy                             |
+| `/privacy/christmas-countdown`               | Christmas Countdown Privacy Policy                |
+| `/privacy/fan`                               | FAN — Virtual Breeze Privacy Policy               |
+| `/privacy/halloween-countdown`               | Halloween Countdown Privacy Policy                |
+| `/privacy/new-year-countdown`                | 2027 New Year Countdown Privacy Policy            |
+| `/privacy/offline-ai`                        | Offline AI Privacy Policy                         |
+| `/privacy/valentine-countdown`               | Valentine's Countdown Privacy Policy              |
+| `/terms`                                     | Terms of Service                                  |
+| `/contact`                                   | Contact                                           |
 
 ## Project structure
 
