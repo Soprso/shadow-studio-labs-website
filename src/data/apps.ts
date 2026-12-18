@@ -188,6 +188,8 @@ export const apps: AppInfo[] = [
     status: 'Available',
     releaseStage: 'upcoming',
     privacyPath: '/privacy/valentine-countdown',
+    playStoreUrl:
+      'https://play.google.com/store/apps/details?id=com.shadowstudiolabs.valentinecountdown',
     icon: media.valentine.icon,
     banner: media.valentine.banner,
     screenshots: [...media.valentine.screenshots],
