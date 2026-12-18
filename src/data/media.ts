@@ -41,6 +41,13 @@ import valentineScreenshot3 from '../assets/optimized/valentine-screenshot-3.web
 import valentineScreenshot4 from '../assets/optimized/valentine-screenshot-4.webp'
 import valentineScreenshot5 from '../assets/optimized/valentine-screenshot-5.webp'
 
+import paperSudokuIcon from '../assets/optimized/paper-sudoku-icon.webp'
+import paperSudokuBanner from '../assets/optimized/paper-sudoku-banner.webp'
+import paperSudokuPoster from '../assets/optimized/paper-sudoku-poster.webp'
+import paperSudokuThreeWays from '../assets/optimized/paper-sudoku-three-ways.webp'
+import paperSudokuDaily from '../assets/optimized/paper-sudoku-daily.webp'
+import paperSudokuProfile from '../assets/optimized/paper-sudoku-profile.webp'
+
 export const media = {
   christmas: {
     icon: christmasIcon,
@@ -81,5 +88,10 @@ export const media = {
       valentineScreenshot4,
       valentineScreenshot5,
     ],
+  },
+  paperSudoku: {
+    icon: paperSudokuIcon,
+    banner: paperSudokuBanner,
+    screenshots: [paperSudokuPoster, paperSudokuThreeWays, paperSudokuProfile, paperSudokuDaily],
   },
 } as const

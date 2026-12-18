@@ -4,7 +4,7 @@ interface ScreenshotGalleryProps {
   /** Ordered screenshot sources. */
   screenshots: string[]
   /** Aspect ratio used by the images. Defaults to phone-style (9:20). */
-  aspect?: 'phone' | 'portrait'
+  aspect?: 'phone' | 'portrait' | 'mixed'
 }
 
 /**
@@ -25,9 +25,9 @@ export function ScreenshotGallery({ appName, screenshots, aspect }: ScreenshotGa
             <img
               src={src}
               alt={`${appName} screenshot ${index + 1}`}
-              width={aspect === 'portrait' ? 620 : 620}
+              width={620}
               height={aspect === 'portrait' ? 930 : 1378}
-              className={`w-full rounded-xl object-cover ${aspect === 'portrait' ? 'aspect-[2/3]' : 'aspect-[9/20]'}`}
+              className={`w-full rounded-xl ${aspect === 'mixed' ? 'h-auto object-contain' : `object-cover ${aspect === 'portrait' ? 'aspect-[2/3]' : 'aspect-[9/20]'}`}`}
               loading="lazy"
               decoding="async"
             />

@@ -61,12 +61,65 @@ export interface AppInfo {
    * Aspect ratio used by the screenshot gallery. Most app captures are phone
    * screenshots (9:20); marketing posters may use a 2:3 portrait ratio.
    */
-  screenshotAspect?: 'phone' | 'portrait'
+  screenshotAspect?: 'phone' | 'portrait' | 'mixed'
   /** Accent used for ambient lighting in product presentations. */
   accent?: string
 }
 
 export const apps: AppInfo[] = [
+  {
+    name: 'Paper Sudoku',
+    slug: 'paper-sudoku',
+    tagline: 'Classic Sudoku. Daily Challenges. Global Competition.',
+    shortDescription:
+      'Play Sudoku daily, train your brain and master four levels of classic number puzzles.',
+    description:
+      'Paper Sudoku is a relaxing yet engaging number puzzle game for beginners and experienced Sudoku players. Solve classic, mini and 16×16 puzzles, build a daily streak, track your progress and compete with players around the world.',
+    platform: 'Android',
+    status: 'Available',
+    releaseStage: 'published',
+    privacyPath: '/privacy/paper-sudoku',
+    icon: media.paperSudoku.icon,
+    banner: media.paperSudoku.banner,
+    screenshots: [...media.paperSudoku.screenshots],
+    screenshotAspect: 'mixed',
+    accent: '#c89b4a',
+    seoTitle: 'Paper Sudoku — Daily Sudoku Puzzle Game | Shadow Studio Labs',
+    seoDescription:
+      'Play Paper Sudoku: classic Sudoku, daily challenges, Mini Sudoku, 16×16 puzzles, brain training, global leaderboards and competitions.',
+    featureGroups: [
+      {
+        title: 'Classic puzzle play',
+        items: [
+          'Classic Sudoku puzzles',
+          'Mini Sudoku and 16×16 Sudoku',
+          'Easy, Medium, Hard and Diabolical levels',
+          'Pencil notes, undo, erase and hints',
+        ],
+      },
+      {
+        title: 'Daily progress',
+        items: [
+          'Daily Sudoku challenges',
+          'Player profiles and progress statistics',
+          'Points, badges, achievements and daily streaks',
+          'Cloud synchronization across supported sessions',
+        ],
+      },
+      {
+        title: 'Compete globally',
+        items: [
+          'Global leaderboards',
+          'Weekly contests and tournaments',
+          'Compare scores with the Sudoku community',
+        ],
+      },
+      {
+        title: 'Optional purchases',
+        items: ['Google account sign-in and cloud sync', 'Fast Pencil consumable purchases'],
+      },
+    ],
+  },
   {
     name: 'Christmas Countdown',
     slug: 'christmas-countdown',

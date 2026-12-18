@@ -33,7 +33,7 @@ function AppArtwork({ app }: { app: NonNullable<ReturnType<typeof getApp>> }) {
               <img
                 src={screenshot}
                 alt={`${app.name} app preview`}
-                className={`w-full object-cover ${app.screenshotAspect === 'portrait' ? 'aspect-[2/3]' : 'aspect-[9/19]'}`}
+                className={`w-full object-cover ${app.screenshotAspect === 'portrait' || app.screenshotAspect === 'mixed' ? 'aspect-[2/3]' : 'aspect-[9/19]'}`}
                 loading="lazy"
                 decoding="async"
               />
