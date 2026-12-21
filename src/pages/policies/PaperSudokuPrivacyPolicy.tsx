@@ -1,9 +1,10 @@
+import { Link } from 'react-router'
 import { Seo } from '../../components/Seo'
 import { PolicyLayout } from '../../components/PolicyLayout'
 import { PolicySection } from '../../components/PolicySection'
 import { site } from '../../data/site'
 
-const LAST_UPDATED = 'December 18, 2026'
+const LAST_UPDATED = 'December 21, 2026'
 const linkClasses = 'font-medium text-accent transition-colors hover:text-accent-hover'
 
 export function PaperSudokuPrivacyPolicy() {
@@ -11,7 +12,7 @@ export function PaperSudokuPrivacyPolicy() {
     <>
       <Seo
         title="Paper Sudoku – Privacy Policy"
-        description="Privacy policy for Paper Sudoku, a Sudoku puzzle game by Shadow Studio Labs with daily challenges, cloud synchronization, profiles, leaderboards and competitions."
+        description="Privacy policy for Paper Sudoku, including Google sign-in, Firebase cloud sync, local gameplay data, Google Play Billing, AdMob and account deletion."
         canonicalPath="/privacy/paper-sudoku"
       />
       <PolicyLayout
@@ -21,105 +22,214 @@ export function PaperSudokuPrivacyPolicy() {
       >
         <PolicySection title="Introduction">
           <p>
-            This policy explains how Shadow Studio Labs (&quot;we&quot;, &quot;us&quot; or &quot;our&quot;) handles
-            information used by Paper Sudoku, the Sudoku puzzle game for Android. It covers the game&apos;s
-            optional Google sign-in, cloud synchronisation, profiles, leaderboards, daily challenges,
-            competitions and Fast Pencil purchases.
+            This policy explains how {site.name} (&quot;we&quot;, &quot;us&quot; or &quot;our&quot;) handles
+            information used by Paper Sudoku, the Sudoku puzzle game for Android. It covers Google
+            sign-in, Firebase cloud synchronisation, local gameplay, Google Play Billing, Google AdMob,
+            competitions and account deletion.
           </p>
           <p>
-            Paper Sudoku can process ordinary gameplay on your device. Online features require network
-            access and, where indicated in the app, a signed-in account. This policy was last updated on{' '}
-            <strong>{LAST_UPDATED}</strong>.
+            Paper Sudoku supports guest play, but account features use a Google-backed Firebase
+            Authentication account. This policy was last updated on <strong>{LAST_UPDATED}</strong>.
           </p>
         </PolicySection>
 
-        <PolicySection title="Information used by the game">
+        <PolicySection title="Information we collect and process">
           <ul>
             <li>
-              <strong>Account information:</strong> if you choose Google sign-in, the app and Firebase
-              Authentication use the Google account identifiers made available during sign-in, such as an
-              account identifier and basic profile details (for example, name, email address or profile
-              image where provided). We use this to create and secure your Paper Sudoku account.
+              <strong>Google sign-in and Firebase Authentication:</strong> Google account identity
+              information made available during sign-in, including the Firebase user identifier and
+              basic profile information such as name, email address or profile image where provided.
+              Paper Sudoku uses Google as its only sign-in provider and does not create anonymous
+              Firebase accounts.
             </li>
             <li>
-              <strong>Game and profile data:</strong> puzzle progress, completed boards, points, scores,
-              statistics, streaks, badges, achievements, difficulty progress and profile/leaderboard
-              information are used to save your progress and operate competition features.
+              <strong>Cloud game and profile data:</strong> profile and settings, achievements,
+              statistics, completed games, unfinished sessions, Mini Sudoku and 16×16 game data,
+              together with information needed for cloud synchronisation and leaderboards.
             </li>
             <li>
-              <strong>Competition data:</strong> scores and the player name or profile information you
-              choose to make visible may appear in global leaderboards, weekly contests and tournaments.
+              <strong>Competition data:</strong> public profile projections, aliases, scores, medals,
+              registrations, drafts, attempts and results needed to operate the global leaderboard and
+              competition features.
             </li>
             <li>
-              <strong>Purchase information:</strong> Google Play processes Fast Pencil purchases. We may
-              receive purchase status or transaction-related identifiers needed to grant and verify the
-              consumable, but we do not receive your full payment-card details.
+              <strong>Local data:</strong> guest and signed-in gameplay, notes, sessions, settings,
+              statistics, reminders and purchase state are stored in app-private Room and DataStore
+              partitions on your device. Local data remains under the control of the device and app
+              installation.
             </li>
             <li>
-              <strong>Local gameplay data:</strong> notes, unfinished puzzles, settings and other game
-              state may be stored locally so you can continue playing. The exact local storage lifetime
-              depends on your device and app data settings.
+              <strong>Purchase data:</strong> Google Play Billing provides purchase status and opaque
+              transaction information for Fast Pencil consumables and the Challenge Vault non-consumable.
+              We do not receive your full payment-card details.
             </li>
           </ul>
         </PolicySection>
 
-        <PolicySection title="Why information is used">
-          <p>Information is used to:</p>
+        <PolicySection title="How we use information">
           <ul>
-            <li>authenticate you and keep your account and cloud data associated with you;</li>
-            <li>save and synchronise progress, profiles, statistics and achievements;</li>
-            <li>calculate scores and provide daily challenges, leaderboards and competitions;</li>
-            <li>deliver and verify Fast Pencil purchases; and</li>
-            <li>respond to support, privacy and deletion requests.</li>
+            <li>to authenticate your account and keep account data separated from guest data;</li>
+            <li>to synchronise progress, profiles, statistics and achievements across supported sessions;</li>
+            <li>to provide daily challenges, leaderboards, competitions and associated results;</li>
+            <li>to verify, deliver, recover, settle or reconcile Google Play purchases; and</li>
+            <li>to respond to support, privacy, purchase and account-deletion requests.</li>
           </ul>
         </PolicySection>
 
-        <PolicySection title="Where information is stored and shared">
+        <PolicySection title="Firebase, Firestore and Render">
           <p>
-            Account and cloud-synchronised game data are designed to be stored using Firebase
-            Authentication and Cloud Firestore. Google processes sign-in and Google Play processes
-            purchases under their own terms and privacy policies. Data may also be processed by service
-            providers that host or secure these services.
+            Firebase Authentication handles the Firebase account session. Cloud Firestore stores
+            account-scoped cloud data under the authenticated account, including profiles, settings,
+            achievements, statistics, completed games and sessions. Local gameplay remains in the
+            device&apos;s local storage and is synchronized only for the active signed-in account.
           </p>
           <p>
-            We do not sell Paper Sudoku player information. We do not share it for unrelated advertising
-            purposes. We may disclose information if required by law, to prevent abuse of competitions or
-            purchases, or to protect the rights and safety of users and the studio.
-          </p>
-        </PolicySection>
-
-        <PolicySection title="Advertising, analytics and diagnostics">
-          <p>
-            The Android source project was not available in the website workspace inspected for this
-            policy, so advertising, analytics and crash-reporting SDK behavior could not be independently
-            verified. This policy does not make a claim that those services are absent. If they are added
-            to Paper Sudoku, this page should be updated with the specific SDKs, data collected and user
-            choices before release.
+            Paper Sudoku&apos;s existing backend is hosted on Render. For authenticated cloud,
+            competition, purchase-verification and account-deletion operations, the app sends a Firebase
+            ID token over HTTPS. The Render service verifies the token and communicates with Firestore
+            and Google Play verification services. It does not provide an unauthenticated account
+            deletion endpoint. Backend logs are designed to contain route, timing, job and error-class
+            information, not request bodies, bearer tokens or purchase tokens.
           </p>
         </PolicySection>
 
-        <PolicySection title="Retention and deletion">
+        <PolicySection title="Google AdMob rewarded advertisements">
           <p>
-            Cloud account and game data are retained while needed to provide your account, synchronisation
-            and competition features. Local data can generally be removed by clearing Paper Sudoku&apos;s
-            app data or uninstalling the app. Uninstalling does not necessarily delete cloud data or
-            purchases associated with your Google Play account.
+            Paper Sudoku initializes the Google Mobile Ads SDK and may show rewarded advertisements,
+            including rewarded hint offers. Google AdMob may process device, advertising and request
+            information needed to serve, measure and protect advertising, subject to Google&apos;s own
+            policies and the SDK configuration. Paper Sudoku does not use an advertisement as a
+            substitute for a purchase, and Fast Pencil purchases are not advertisement-unlocked.
           </p>
           <p>
-            To request deletion of your Paper Sudoku account and associated cloud game data, contact us
-            using the address below and include the email address or account identifier used in the app.
-            We may need to verify the request. Some records may be retained where required by law, for
-            fraud prevention, purchase reconciliation or dispute handling.
+            Relevant Google information is available in the{' '}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClasses}
+            >
+              Google partner-site and advertising policy
+            </a>{' '}
+            and the{' '}
+            <a
+              href="https://developers.google.com/admob/android/privacy/play-data-disclosure"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClasses}
+            >
+              AdMob Google Play data disclosure
+            </a>
+            .
           </p>
         </PolicySection>
 
-        <PolicySection title="Security">
+        <PolicySection title="Google Play Billing and purchase recovery">
           <p>
-            We rely on Android and Firebase access controls and encrypted network connections provided by
-            the relevant platforms and services. No method of storage or transmission is completely
-            secure. Keep your Google account and device secure, and contact us promptly if you believe
-            your account has been misused.
+            Google Play processes payments. Paper Sudoku uses Google Play Billing for Fast Pencil
+            products and the Challenge Vault product. We use purchase verification and settlement
+            records to prevent duplicate grants, handle refunds or reversals and support legitimate
+            recovery.
           </p>
+          <ul>
+            <li>
+              <strong>Challenge Vault:</strong> this is a one-time non-consumable purchase. Its
+              entitlement is removed from a deleted account. A matching legacy purchase may be reviewed
+              for recovery through support, but Google Play ownership alone, a new account or an email
+              claim is not sufficient to rebind it.
+            </li>
+            <li>
+              <strong>Fast Pencils:</strong> unused paid units may be reviewed for recovery after
+              independent verification. Free credits and spent inventory are not recoverable.
+            </li>
+          </ul>
+          <p>
+            We never ask users to send passwords, one-time passcodes, Google credentials or raw Google
+            Play purchase tokens.
+          </p>
+        </PolicySection>
+
+        <PolicySection title="Account deletion">
+          <p>
+            Account deletion is available in Paper Sudoku under <strong>Settings → Account → Delete
+            Account</strong>. The app requires a recent authenticated Google-backed Firebase session,
+            freezes account writes, submits a deletion job to the existing backend and waits for
+            completion before cleaning local account data.
+          </p>
+          <p>
+            Users who have uninstalled the app can start a manual deletion request without reinstalling
+            it at our{' '}
+            <Link to="/paper-sudoku/delete-account" className={linkClasses}>
+              Paper Sudoku account deletion page
+            </Link>
+            . An email request is not itself authorization: support verifies identity and approves the
+            request before using the authenticated deletion engine. We do not expose an unauthenticated
+            destructive web endpoint.
+          </p>
+          <p>
+            An approved deletion removes the Firebase Authentication account, the associated Firestore
+            profile, settings, achievements, statistics, sessions, completed games, Mini Sudoku and
+            16×16 data, wallet/playable inventory, public profile projections, leaderboard records,
+            medals and competition records associated with that account.
+          </p>
+        </PolicySection>
+
+        <PolicySection title="Guest data and local copies">
+          <p>
+            Guest gameplay uses a separate local partition and is not an app account. Deleting a signed-in
+            account does not delete unrelated guest data or another signed-in account on the same device.
+            The app removes the deleted account&apos;s local partition during cleanup, but an offline device,
+            an old installation or an old operating-system backup may still contain local copies. A remote
+            deletion cannot wipe a device that is not connected.
+          </p>
+        </PolicySection>
+
+        <PolicySection title="Purchase records retained after deletion">
+          <p>
+            Deleting a Paper Sudoku account does not delete your Google account or Google Play transaction
+            history. The deletion workflow may retain minimized, pseudonymous purchase and settlement
+            records for legitimate purchase recovery, fraud prevention, refund/reversal handling and
+            financial or legal obligations. These records do not contain the deleted account&apos;s playable
+            inventory and are not used to keep the account active.
+          </p>
+          <p>
+            The retained records can include keyed or hashed purchase references, product and quantity,
+            settlement or refund status, timestamps and a pseudonymous purchase binding. Raw purchase
+            tokens, the deleted Firebase UID and ordinary gameplay data are not retained for this purpose.
+            Records may remain while a recovery, refund or settlement issue is unresolved; no fixed
+            statutory retention period is stated here.
+          </p>
+        </PolicySection>
+
+        <PolicySection title="Security and third-party processing">
+          <p>
+            Account and backend requests use Firebase authentication and HTTPS. Firebase, Google Play,
+            Google AdMob and Render process information as service providers or independent services
+            under their own terms and privacy policies. We do not sell Paper Sudoku player information.
+            No method of storage or transmission is completely secure.
+          </p>
+          <ul>
+            <li>
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className={linkClasses}>
+                Google Privacy Policy
+              </a>
+            </li>
+            <li>
+              <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer" className={linkClasses}>
+                Firebase Privacy and Security
+              </a>
+            </li>
+            <li>
+              <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className={linkClasses}>
+                Google AdMob and partner-site information
+              </a>
+            </li>
+            <li>
+              <a href="https://render.com/privacy" target="_blank" rel="noopener noreferrer" className={linkClasses}>
+                Render Privacy Policy
+              </a>
+            </li>
+          </ul>
         </PolicySection>
 
         <PolicySection title="Children&apos;s privacy">
@@ -130,28 +240,24 @@ export function PaperSudokuPrivacyPolicy() {
           </p>
         </PolicySection>
 
-        <PolicySection title="Your choices and third-party policies">
+        <PolicySection title="Your choices and privacy rights">
           <ul>
-            <li>You can play local puzzles without signing in where the app permits.</li>
-            <li>You can choose whether to use cloud synchronisation, profiles and online competitions.</li>
-            <li>You can manage your Google account, Google Play purchases and Android app permissions through Google.</li>
-            <li>
-              Relevant policies include{' '}
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className={linkClasses}>
-                Google Privacy Policy
-              </a>{' '}
-              and{' '}
-              <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer" className={linkClasses}>
-                Firebase Privacy and Security
-              </a>.
-            </li>
+            <li>play locally as a guest where the app permits;</li>
+            <li>choose whether to sign in and use cloud synchronisation and online features;</li>
+            <li>manage Google account, Google Play and Android permissions through those services;</li>
+            <li>request account deletion through the app or the external deletion page; and</li>
+            <li>contact us to ask questions about access, correction or deletion of information.</li>
           </ul>
+          <p>
+            Requests are reviewed securely and may require identity verification. We do not request
+            passwords, OTPs or raw purchase tokens.
+          </p>
         </PolicySection>
 
         <PolicySection title="Changes to this policy">
           <p>
-            We may update this policy when Paper Sudoku or its services change. The current revision date
-            is shown at the top of this page.
+            We may update this policy when Paper Sudoku, its deletion workflow or its service providers
+            change. The current revision date is shown at the top of this page.
           </p>
         </PolicySection>
 
