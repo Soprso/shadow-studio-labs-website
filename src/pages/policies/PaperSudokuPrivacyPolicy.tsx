@@ -48,6 +48,13 @@ export function PaperSudokuPrivacyPolicy() {
               together with information needed for cloud synchronisation and leaderboards.
             </li>
             <li>
+              <strong>Cosmetic entitlement data:</strong> if you sign in and complete a cosmetic
+              reward, Paper Sudoku stores the unlocked skin or wallpaper under your account so it
+              can be restored after reinstalling or on another supported device. The server also
+              stores a short-lived reward session and a hashed reward transaction reference to
+              validate the ad reward and prevent duplicate grants.
+            </li>
+            <li>
               <strong>Competition data:</strong> public profile projections, aliases, scores, medals,
               registrations, drafts, attempts and results needed to operate the global leaderboard and
               competition features.
@@ -124,6 +131,30 @@ export function PaperSudokuPrivacyPolicy() {
           </p>
         </PolicySection>
 
+        <PolicySection title="Rewarded cosmetic verification">
+          <p>
+            Optional Board Studio skins and wallpapers may be unlocked by watching a rewarded
+            advertisement. The app first requests a short-lived reward session for the signed-in
+            account, then sends an opaque session value to AdMob as custom data. Google AdMob sends
+            a signed server-side verification callback to the Paper Sudoku backend. The backend
+            verifies Google&apos;s signature, the configured ad unit, reward details, session expiry
+            and transaction identity before granting the cosmetic entitlement.
+          </p>
+          <p>
+            The callback contains technical reward-verification values such as the ad unit, reward
+            item and amount, timestamp, transaction identifier and opaque custom data. Paper Sudoku
+            does not use the client-side earned callback as proof by itself. A verified grant is
+            account-linked and is not a purchase or a Fast Pencil entitlement. Guests can use local
+            cosmetic state, but it is not promoted to a cloud account entitlement.
+          </p>
+          <p>
+            Reward sessions are limited per account, reused safely for the same cosmetic and removed
+            after the delayed-callback window expires. Hashed transaction references prevent replay
+            grants. Google may retain advertising and verification records under Google&apos;s own
+            policies.
+          </p>
+        </PolicySection>
+
         <PolicySection title="Google Play Billing and purchase recovery">
           <p>
             Google Play processes payments. Paper Sudoku uses Google Play Billing for Fast Pencil
@@ -169,8 +200,9 @@ export function PaperSudokuPrivacyPolicy() {
           <p>
             An approved deletion removes the Firebase Authentication account, the associated Firestore
             profile, settings, achievements, statistics, sessions, completed games, Mini Sudoku and
-            16×16 data, wallet/playable inventory, public profile projections, leaderboard records,
-            medals and competition records associated with that account.
+            16×16 data, cosmetic entitlements, pending cosmetic reward sessions, cosmetic reward
+            budget and transaction references, wallet/playable inventory, public profile projections,
+            leaderboard records, medals and competition records associated with that account.
           </p>
         </PolicySection>
 
@@ -198,6 +230,17 @@ export function PaperSudokuPrivacyPolicy() {
             tokens, the deleted Firebase UID and ordinary gameplay data are not retained for this purpose.
             Records may remain while a recovery, refund or settlement issue is unresolved; no fixed
             statutory retention period is stated here.
+          </p>
+        </PolicySection>
+
+        <PolicySection title="Cosmetic reward retention">
+          <p>
+            Cosmetic entitlements and the server&apos;s cosmetic reward-session, budget and hashed
+            transaction records are deleted as part of approved account deletion. Unused sessions
+            are retained only through their 15-minute reward window plus the permitted delayed
+            verification period, then are removed by bounded server cleanup. This cleanup window is
+            not a promise about Google&apos;s separate advertising records, which remain subject to
+            Google&apos;s policies.
           </p>
         </PolicySection>
 
